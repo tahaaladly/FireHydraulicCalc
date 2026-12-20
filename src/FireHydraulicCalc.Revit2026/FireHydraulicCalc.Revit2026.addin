@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Fire Fighting Hydraulic Calculator (NFPA)</Name>
+    <Assembly>FireHydraulicCalc\FireHydraulicCalc.Revit2026.dll</Assembly>
+    <AddInId>9E6B4F1C-2026-4A88-9F13-88C24E112026</AddInId>
+    <FullClassName>FireHydraulicCalc.Revit2026.App</FullClassName>
+    <VendorId>FFHC</VendorId>
+    <VendorDescription>Fire Protection Engineering Tools — NFPA 13/14/20/24 Hydraulics</VendorDescription>
+  </AddIn>
+</RevitAddIns>

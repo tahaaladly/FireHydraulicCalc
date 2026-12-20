@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64;AnyCPU</Platforms>
+    <RootNamespace>FireHydraulicCalc.Revit2026</RootNamespace>
+    <AssemblyName>FireHydraulicCalc.Revit2026</AssemblyName>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <UseLocalRevitApi Condition="'$(UseLocalRevitApi)' == ''">false</UseLocalRevitApi>
+    <RevitInstallPath Condition="'$(RevitInstallPath)' == ''">C:\Program Files\Autodesk\Revit 2026</RevitInstallPath>
+    <DeployToRevitAddins Condition="'$(DeployToRevitAddins)' == ''">false</DeployToRevitAddins>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FireHydraulicCalc.Core\FireHydraulicCalc.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Default: NuGet Revit 2026 API assemblies (builds without local Revit install) -->
+  <ItemGroup Condition="'$(UseLocalRevitApi)' != 'true'">
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="2026.*" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="2026.*" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Optional: Direct local Revit 2026 DLL reference (/p:UseLocalRevitApi=true) -->
+  <ItemGroup Condition="'$(UseLocalRevitApi)' == 'true'">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitInstallPath)\RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitInstallPath)\RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="FireHydraulicCalc.Revit2026.addin">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Optional automatic deployment to %AppData%\Autodesk\Revit\Addins\2026 -->
+  <Target Name="DeployRevitAddin" AfterTargets="Build" Condition="'$(DeployToRevitAddins)' == 'true'">
+    <PropertyGroup>
+      <AddinsDir>$(AppData)\Autodesk\Revit\Addins\2026</AddinsDir>
+      <BundleDir>$(AddinsDir)\FireHydraulicCalc</BundleDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(BundleDir)" />
+    <ItemGroup>
+      <OutputFiles Include="$(OutputPath)*.dll;$(OutputPath)*.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(OutputFiles)" DestinationFolder="$(BundleDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)FireHydraulicCalc.Revit2026.addin" DestinationFolder="$(AddinsDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
